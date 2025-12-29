@@ -1,0 +1,69 @@
+"use client";
+import Image from "next/image";
+import React from "react";
+import { FloatingDock } from "../ui/floating-dock";
+import Link from "next/link";
+
+import projects, { Project } from "@/data/projects";
+import { cn } from "@/lib/utils";
+
+const ProjectsSection = () => {
+  return (
+    <section id="projects" className="max-w-7xl mx-auto md:h-[130vh]">
+      <Link href={"#projects"}>
+        <h2
+          className={cn(
+            // edit 1: comment out 3 lines below and add 3 other lines, later: uncomment 3 lines and delete 3 added lines
+            // "bg-clip-text text-4xl text-center text-transparent md:text-7xl pt-16",
+            // "bg-gradient-to-b from-black/80 to-black/50",
+            // "dark:bg-gradient-to-b dark:from-white/80 dark:to-white/20 dark:bg-opacity-50 mb-32"
+            "bg-clip-text text-4xl text-center text-transparent md:text-7xl pt-6",
+            "bg-gradient-to-b from-black/80 to-black/50",
+            "dark:bg-gradient-to-b dark:from-white/80 dark:to-white/20 dark:bg-opacity-50 mb-4"
+          )}
+        >
+          PROJECTS
+        </h2>
+        {/* edit 2: add p tag, later: remove p tag  */}
+        <p className="mx-auto mt-1 mb-8 line-clamp-1 max-w-3xl font-normal text-base text-center text-neutral-300">
+          (Update soon)
+        </p>
+      </Link>
+      <div className="grid grid-cols-1 md:grid-cols-3">
+        {projects.map((project, index) => (
+          <Modall key={project.src} project={project} />
+        ))}
+      </div>
+    </section>
+  );
+};
+const Modall = ({ project }: { project: Project }) => {
+  return (
+    <div className="flex items-center justify-center">
+      <Link href="https://github.com/rishabh8870?tab=repositories" target="_blank">
+        <div
+          className="relative w-[400px] h-auto rounded-lg overflow-hidden cursor-pointer group/modal-btn"
+          style={{ aspectRatio: "3/2" }}
+        >
+          <Image
+            className="absolute w-full h-full top-0 left-0 hover:scale-[1.05] transition-all"
+            src={project.src}
+            alt={project.title}
+            width={300}
+            height={300}
+          />
+          <div className="absolute w-full h-1/2 bottom-0 left-0 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none">
+            <div className="flex flex-col h-full items-start justify-end p-6">
+              <div className="text-lg text-left">{project.title}</div>
+              <div className="text-xs bg-white text-black rounded-lg w-fit px-2">
+                {project.category}
+              </div>
+            </div>
+          </div>
+        </div>
+      </Link>
+    </div>
+  );
+};
+
+export default ProjectsSection;
